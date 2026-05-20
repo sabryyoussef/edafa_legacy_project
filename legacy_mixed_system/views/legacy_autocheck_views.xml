@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_legacy_autocheck_rule_list" model="ir.ui.view">
+        <field name="name">legacy.autocheck.rule.list</field>
+        <field name="model">legacy.autocheck.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="check_type"/>
+                <field name="severity"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_legacy_autocheck_run_list" model="ir.ui.view">
+        <field name="name">legacy.autocheck.run.list</field>
+        <field name="model">legacy.autocheck.run</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="error_count"/>
+                <field name="warning_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_legacy_autocheck_run_form" model="ir.ui.view">
+        <field name="name">legacy.autocheck.run.form</field>
+        <field name="model">legacy.autocheck.run</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_run_all" type="object" string="Run All (GoAll)" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="error_count"/>
+                        <field name="warning_count"/>
+                    </group>
+                    <field name="result_ids">
+                        <list>
+                            <field name="severity"/>
+                            <field name="rule_id"/>
+                            <field name="message"/>
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_legacy_autocheck_run" model="ir.actions.act_window">
+        <field name="name">AutoCheck Runs</field>
+        <field name="res_model">legacy.autocheck.run</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_legacy_autocheck_rule" model="ir.actions.act_window">
+        <field name="name">AutoCheck Rules</field>
+        <field name="res_model">legacy.autocheck.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

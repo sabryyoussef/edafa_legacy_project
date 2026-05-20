@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_legacy_daywork_full">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Day Works — Full</h2>
+                        <p>
+                            <strong>Date:</strong> <span t-field="doc.work_date"/>
+                            — <strong>Day:</strong> <span t-field="doc.day_name"/>
+                        </p>
+                        <p>
+                            <strong>Status:</strong>
+                            <span t-if="doc.status_on">ON</span>
+                            <span t-else="">OFF</span>
+                            | <strong>Hours:</strong> <span t-field="doc.hours"/>
+                        </p>
+                        <p t-if="doc.note"><strong>Note:</strong> <span t-field="doc.note"/></p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>S</th>
+                                    <th>Group</th>
+                                    <th>Proj 1</th>
+                                    <th>H1</th>
+                                    <th>Proj 2</th>
+                                    <th>H2</th>
+                                    <th>OT Proj</th>
+                                    <th>OT H</th>
+                                    <th>Amt</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <td><span t-esc="line.employee_code or ''"/></td>
+                                    <td><span t-esc="line.employee_name or ''"/></td>
+                                    <td><span t-esc="line.emp_status or ''"/></td>
+                                    <td><span t-esc="line.group_code or ''"/></td>
+                                    <td><span t-esc="line.project_1_id.code if line.project_1_id else ''"/></td>
+                                    <td><span t-esc="line.project_1_hours or ''"/></td>
+                                    <td><span t-esc="line.project_2_id.code if line.project_2_id else ''"/></td>
+                                    <td><span t-esc="line.project_2_hours or ''"/></td>
+                                    <td><span t-esc="line.overtime_project_id.code if line.overtime_project_id else ''"/></td>
+                                    <td><span t-esc="line.overtime_hours or ''"/></td>
+                                    <td><span t-esc="line.amount or ''"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

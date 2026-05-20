@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_legacy_group_account_list" model="ir.ui.view">
+        <field name="name">legacy.group.account.list</field>
+        <field name="model">legacy.group.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="group_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_hours"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_legacy_group_account_form" model="ir.ui.view">
+        <field name="name">legacy.group.account.form</field>
+        <field name="model">legacy.group.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_from_dayworks" type="object" string="Load from Day Works" invisible="state != 'draft'"/>
+                    <button name="action_post" type="object" string="Post" class="btn-primary" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="period_id"/>
+                        <field name="group_id"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="total_hours"/>
+                        <field name="total_amount"/>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="work_date"/>
+                            <field name="employee_id"/>
+                            <field name="project_id"/>
+                            <field name="hours"/>
+                            <field name="amount"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_legacy_group_account" model="ir.actions.act_window">
+        <field name="name">Groups Accounts</field>
+        <field name="res_model">legacy.group.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

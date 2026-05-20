@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_legacy_account_entry" model="ir.sequence">
+        <field name="name">Legacy Account Entry</field>
+        <field name="code">legacy.account.entry</field>
+        <field name="prefix">AE</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_legacy_card_batch" model="ir.sequence">
+        <field name="name">Legacy Card Batch</field>
+        <field name="code">legacy.card.batch</field>
+        <field name="prefix">CB</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_legacy_group_account" model="ir.sequence">
+        <field name="name">Legacy Group Account</field>
+        <field name="code">legacy.group.account</field>
+        <field name="prefix">GA</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_legacy_autocheck_run" model="ir.sequence">
+        <field name="name">Legacy AutoCheck Run</field>
+        <field name="code">legacy.autocheck.run</field>
+        <field name="prefix">AC</field>
+        <field name="padding">5</field>
+    </record>
+    <record id="seq_legacy_nondaywork" model="ir.sequence">
+        <field name="name">Legacy Non Daywork</field>
+        <field name="code">legacy.nondaywork</field>
+        <field name="prefix">ND</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

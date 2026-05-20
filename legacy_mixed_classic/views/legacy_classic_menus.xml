@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_legacy_daywork_classic"
+              name="Day Works Classic"
+              parent="legacy_mixed_system.menu_legacy_dayworks"
+              action="action_dayworks_classic"
+              sequence="15"/>
+
+    <menuitem id="menu_legacy_cards_classic"
+              name="Cards Reports Classic"
+              parent="legacy_mixed_system.menu_legacy_cards"
+              action="action_cards_reports_classic"
+              sequence="15"/>
+
+    <menuitem id="menu_legacy_groups_accounts_classic"
+              name="Groups Accounts Classic"
+              parent="legacy_mixed_system.menu_legacy_groups_acc"
+              action="action_groups_accounts_classic"
+              sequence="15"/>
+
+</odoo>

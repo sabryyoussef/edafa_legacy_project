@@ -1,0 +1,205 @@
+.o_legacy_classic_screen {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    color: #000080;
+    background-color: #009999;
+    min-height: 100%;
+    padding: 4px 6px 6px;
+    box-sizing: border-box;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .o_legacy_menu_row {
+        background: #d0d0d0;
+        border: 2px outset #f0f0f0;
+        padding: 2px 8px;
+        margin-bottom: 4px;
+        color: #000080;
+
+        span {
+            margin-right: 14px;
+            cursor: default;
+        }
+    }
+
+    .o_legacy_title {
+        text-align: center;
+        color: #ff00ff;
+        font-weight: bold;
+        font-size: 22px;
+        margin: 6px 0 4px;
+        letter-spacing: 1px;
+    }
+
+    .o_legacy_subtitle {
+        text-align: center;
+        color: #000080;
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .o_legacy_header_panel {
+        background: #ffffff;
+        border: 2px inset #c0c0c0;
+        padding: 8px 10px;
+        margin-bottom: 6px;
+
+        .o_legacy_header_row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-right: 4px;
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: #000080;
+            background: #ffffff;
+            border: 2px inset #c0c0c0;
+            padding: 1px 4px;
+        }
+
+        input:read-only,
+        textarea:read-only {
+            background: #f0f0f0;
+        }
+    }
+
+    .o_legacy_grid_wrap {
+        background: #ffffff;
+        border: 2px inset #c0c0c0;
+        overflow: auto;
+        max-height: calc(100vh - 320px);
+        margin-bottom: 6px;
+    }
+
+    .o_legacy_grid {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+
+        th {
+            background: #000080;
+            color: #ffffff;
+            border: 1px solid #000040;
+            padding: 2px 4px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        th.o_legacy_th_group {
+            background: #800080;
+        }
+
+        td {
+            border: 1px solid #c0c0c0;
+            padding: 0;
+        }
+
+        input {
+            width: 100%;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+            color: #000080;
+            background: #ffffff;
+            padding: 2px 4px;
+            min-width: 40px;
+        }
+
+        input:read-only {
+            background: #f8f8f8;
+        }
+
+        tr.o_legacy_grid_row:hover td {
+            background: #e8ffff;
+        }
+    }
+
+    .o_legacy_toolbar {
+        background: #d0d0d0;
+        border: 2px outset #f0f0f0;
+        padding: 4px 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 4px;
+
+        button {
+            font-family: inherit;
+            font-size: 12px;
+            color: #000080;
+            background: #e0e0e0;
+            border: 2px outset #f8f8f8;
+            padding: 3px 8px;
+            min-width: 72px;
+            cursor: pointer;
+
+            &:active {
+                border-style: inset;
+            }
+
+            &:disabled {
+                color: #808080;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    .o_legacy_footer {
+        background: #008080;
+        color: #ffffff;
+        border: 2px inset #006060;
+        padding: 4px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        font-weight: bold;
+    }
+
+    .o_legacy_error {
+        color: #ff0000;
+        background: #ffffff;
+        border: 2px inset #c0c0c0;
+        padding: 4px 8px;
+        margin-bottom: 4px;
+    }
+
+    .o_legacy_month_grid {
+        th {
+            min-width: 28px;
+            font-size: 11px;
+        }
+
+        td input {
+            text-align: center;
+            min-width: 28px;
+            padding: 1px 2px;
+        }
+    }
+
+    .o_legacy_skeleton_msg {
+        text-align: center;
+        color: #ff00ff;
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 40px;
+    }
+
+    &.o_legacy_loading {
+        opacity: 0.85;
+        pointer-events: none;
+    }
+}

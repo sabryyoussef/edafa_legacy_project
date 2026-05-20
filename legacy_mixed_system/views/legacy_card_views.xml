@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_legacy_card_batch_list" model="ir.ui.view">
+        <field name="name">legacy.card.batch.list</field>
+        <field name="model">legacy.card.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="line_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_legacy_card_batch_form" model="ir.ui.view">
+        <field name="name">legacy.card.batch.form</field>
+        <field name="model">legacy.card.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate (GoAll)" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_print_all" type="object" string="Print All" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,printed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="employee_code"/>
+                            <field name="employee_name"/>
+                            <field name="total_hours"/>
+                            <field name="total_amount"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_legacy_card_batch" model="ir.actions.act_window">
+        <field name="name">Cards Reports</field>
+        <field name="res_model">legacy.card.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

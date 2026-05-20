@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="legacy_mixed_classic.GroupsAccountsScreen">
+        <div class="o_legacy_classic_screen" t-att-class="{ o_legacy_loading: state.loading }">
+            <div class="o_legacy_menu_row">
+                <span>Records</span>
+                <span>Move</span>
+                <span>Tools</span>
+                <span>Help</span>
+            </div>
+            <div class="o_legacy_title">Gulf Enterprises Company</div>
+            <div class="o_legacy_subtitle">Groups Accounts</div>
+
+            <t t-if="state.error">
+                <div class="o_legacy_error" t-esc="state.error"/>
+            </t>
+
+            <div class="o_legacy_header_panel">
+                <div class="o_legacy_header_row">
+                    <label>ID</label>
+                    <input type="text" t-att-value="state.record_id" readonly="readonly"/>
+                    <label>Serial</label>
+                    <input type="text" t-att-value="state.serial" readonly="readonly"/>
+                    <label>Name</label>
+                    <input type="text" t-att-value="state.group_name" readonly="readonly"/>
+                    <label>Short Name</label>
+                    <input type="text" t-att-value="state.short_name"
+                           t-att-readonly="isReadonly" t-on-change="onGroupCodeChange"/>
+                </div>
+                <div class="o_legacy_header_row">
+                    <label>Start Date</label>
+                    <input type="date" t-att-value="state.start_date"
+                           t-att-readonly="isReadonly" t-on-change="(ev) => this.onFieldChange('start_date', ev)"/>
+                    <label>End Date</label>
+                    <input type="date" t-att-value="state.end_date"
+                           t-att-readonly="isReadonly" t-on-change="(ev) => this.onFieldChange('end_date', ev)"/>
+                    <label>Period</label>
+                    <select t-att-disabled="isReadonly" t-on-change="onPeriodChange">
+                        <option value="">--</option>
+                        <t t-foreach="state.periods" t-as="period" t-key="period.id">
+                            <option t-att-value="period.id"
+                                    t-att-selected="period.id === state.period_id ? 'selected' : undefined"
+                                    t-esc="period.name"/>
+                        </t>
+                    </select>
+                    <label>Avg</label>
+                    <input type="text" t-att-value="state.avg" readonly="readonly"/>
+                </div>
+                <div class="o_legacy_header_row">
+                    <label>Works Start</label>
+                    <input type="date" t-att-value="state.works_start_date" readonly="readonly"/>
+                    <label>Works End</label>
+                    <input type="date" t-att-value="state.works_end_date" readonly="readonly"/>
+                    <label>Contract</label>
+                    <input type="text" t-att-value="state.contract"
+                           t-att-readonly="isReadonly" t-on-change="(ev) => this.onFieldChange('contract', ev)"/>
+                    <label>Group</label>
+                    <input type="text" t-att-value="state.group_code" readonly="readonly"/>
+                    <label>Add</label>
+                    <input type="text" t-att-value="state.add"
+                           t-att-readonly="isReadonly" t-on-change="(ev) => this.onFieldChange('add', ev)"/>
+                    <label>SubT</label>
+                    <input type="text" t-att-value="state.subt"
+                           t-att-readonly="isReadonly" t-on-change="(ev) => this.onFieldChange('subt', ev)"/>
+                    <label>Total</label>
+                    <input type="text" t-att-value="state.total" readonly="readonly"/>
+                </div>
+            </div>
+
+            <div class="o_legacy_grid_wrap">
+                <table class="o_legacy_grid">
+                    <thead>
+                        <tr>
+                            <th>S.</th>
+                            <th>P.ID</th>
+                            <th>NAME</th>
+                            <th>WORK</th>
+                            <th>WORK NAME</th>
+                            <th>UNIT</th>
+                            <th>COST</th>
+                            <th>QTY.</th>
+                            <th>TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.lines" t-as="line" t-key="line.id" class="o_legacy_grid_row">
+                            <td><input type="text" t-att-value="line.emp_status" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.project_code" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.employee_name" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.work" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.work_name" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.unit" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.cost" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.qty" readonly="readonly"/></td>
+                            <td><input type="text" t-att-value="line.total" readonly="readonly"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="o_legacy_toolbar">
+                <button type="button" t-on-click="loadLines" t-att-disabled="!state.currentPosting.id">Load Lines</button>
+                <button type="button" t-on-click="postRecord" t-att-disabled="!state.currentPosting.id || state.readonly">Post</button>
+                <button type="button" t-on-click="editMode" t-att-disabled="!canEdit">Edit F2</button>
+                <button type="button" t-on-click="firstRecord">First F3</button>
+                <button type="button" t-on-click="previousRecord">Previous</button>
+                <button type="button" t-on-click="nextRecord">Next F5</button>
+                <button type="button" t-on-click="lastRecord">Last F6</button>
+                <button type="button" t-on-click="deleteRecord" t-att-disabled="!canDelete">Delete F7</button>
+                <button type="button" t-on-click="saveRecord" t-att-disabled="!canSave">Save F8</button>
+                <button type="button" t-on-click="cancelEdit">Cancel F9</button>
+                <button type="button" t-on-click="searchRecord">Search F11</button>
+                <button type="button" t-on-click="quitScreen">Quit F12</button>
+            </div>
+
+            <div class="o_legacy_footer">
+                <span>Record <t t-esc="state.currentIndex"/> / <t t-esc="state.totalRecords"/></span>
+                <span>Mode <t t-esc="modeLabel"/></span>
+                <span>Lines <t t-esc="state.line_count"/></span>
+            </div>
+        </div>
+    </t>
+
+</templates>

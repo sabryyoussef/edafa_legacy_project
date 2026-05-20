@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_legacy_daywork_list" model="ir.ui.view">
+        <field name="name">legacy.daywork.list</field>
+        <field name="model">legacy.daywork</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="work_date"/>
+                <field name="day_name"/>
+                <field name="status_on"/>
+                <field name="hours"/>
+                <field name="line_count"/>
+                <field name="state" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_legacy_daywork_calendar" model="ir.ui.view">
+        <field name="name">legacy.daywork.calendar</field>
+        <field name="model">legacy.daywork</field>
+        <field name="arch" type="xml">
+            <calendar string="Day Works" date_start="work_date" color="state" mode="month">
+                <field name="name"/>
+                <field name="hours"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_legacy_daywork_form" model="ir.ui.view">
+        <field name="name">legacy.daywork.form</field>
+        <field name="model">legacy.daywork</field>
+        <field name="arch" type="xml">
+            <form string="Day Works">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_print_day_list" type="object" string="Print" invisible="state == 'cancelled'"/>
+                    <button name="action_print_day_full" type="object" string="Print All" invisible="state == 'cancelled'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('cancelled',)"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state not in ('confirmed', 'printed', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,printed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Date / Status">
+                            <field name="work_date" readonly="state != 'draft'"/>
+                            <field name="day_name" readonly="1"/>
+                            <field name="status_on" readonly="state != 'draft'"/>
+                            <field name="hours" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Note">
+                            <field name="note" nolabel="1" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Employees / Projects" name="lines">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="employee_id" required="1"/>
+                                    <field name="emp_status" string="S"/>
+                                    <field name="group_id"/>
+                                    <field name="project_1_id"/>
+                                    <field name="project_1_hours"/>
+                                    <field name="flag_pro_1" optional="hide"/>
+                                    <field name="project_2_id" optional="show"/>
+                                    <field name="project_2_hours" optional="show"/>
+                                    <field name="overtime_project_id" optional="show"/>
+                                    <field name="overtime_hours" optional="show"/>
+                                    <field name="w_flag" optional="hide"/>
+                                    <field name="amount" optional="hide"/>
+                                    <field name="notes" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_legacy_daywork_search" model="ir.ui.view">
+        <field name="name">legacy.daywork.search</field>
+        <field name="model">legacy.daywork</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="work_date"/>
+                <field name="note"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="printed" string="Printed" domain="[('state', '=', 'printed')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_month" string="Month" context="{'group_by': 'work_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_legacy_daywork" model="ir.actions.act_window">
+        <field name="name">Day Work Records</field>
+        <field name="res_model">legacy.daywork</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a day work record for each calendar date (legacy DAYWORK + DayWork_List).
+            </p>
+        </field>
+    </record>
+</odoo>

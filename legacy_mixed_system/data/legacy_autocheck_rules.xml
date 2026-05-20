@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_missing_employee" model="legacy.autocheck.rule">
+        <field name="name">Line Without Employee</field>
+        <field name="code">MISSING_EMP</field>
+        <field name="sequence">10</field>
+        <field name="check_type">missing_employee</field>
+        <field name="severity">error</field>
+    </record>
+    <record id="rule_inactive_project" model="legacy.autocheck.rule">
+        <field name="name">Inactive Project</field>
+        <field name="code">INACTIVE_PROJ</field>
+        <field name="sequence">20</field>
+        <field name="check_type">inactive_project</field>
+        <field name="severity">error</field>
+    </record>
+    <record id="rule_ended_group" model="legacy.autocheck.rule">
+        <field name="name">Ended Group</field>
+        <field name="code">ENDED_GRP</field>
+        <field name="sequence">30</field>
+        <field name="check_type">ended_group</field>
+        <field name="severity">warning</field>
+    </record>
+    <record id="rule_negative_hours" model="legacy.autocheck.rule">
+        <field name="name">Negative Hours</field>
+        <field name="code">NEG_HOURS</field>
+        <field name="sequence">40</field>
+        <field name="check_type">negative_hours</field>
+        <field name="severity">error</field>
+    </record>
+    <record id="rule_outside_period" model="legacy.autocheck.rule">
+        <field name="name">Outside Payroll Period</field>
+        <field name="code">OUT_PERIOD</field>
+        <field name="sequence">50</field>
+        <field name="check_type">outside_period</field>
+        <field name="severity">warning</field>
+    </record>
+</odoo>

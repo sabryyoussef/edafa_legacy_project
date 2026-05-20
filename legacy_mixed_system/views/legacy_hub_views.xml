@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_legacy_payroll_hub_form" model="ir.ui.view">
+        <field name="name">legacy.payroll.hub.form</field>
+        <field name="model">legacy.payroll.hub</field>
+        <field name="arch" type="xml">
+            <form string="Payroll System">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Legacy Payroll System</h1>
+                        <p>Navigation hub (replaces MAIN.FRM / Mixed.exe menu)</p>
+                    </div>
+                    <group>
+                        <group string="Operations">
+                            <button name="action_dayworks" type="object" string="Day Works (F7)" class="btn-primary"/>
+                            <button name="action_autocheck" type="object" string="AutoCheck"/>
+                            <button name="action_groups_account" type="object" string="Groups Accounts"/>
+                        </group>
+                        <group string="Reports and Accounts">
+                            <button name="action_projects_report" type="object" string="Projects Analysis (F4)"/>
+                            <button name="action_cards" type="object" string="Cards Reports"/>
+                            <button name="action_accounts_periods" type="object" string="Accounts Hub (F8)"/>
+                        </group>
+                        <group string="Master Data">
+                            <button name="action_employees" type="object" string="Employees (F1)"/>
+                            <button name="action_groups" type="object" string="Groups (F2)"/>
+                            <button name="action_projects" type="object" string="Projects (F3)"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Was act_window; server action creates transient hub record before open -->
+    <delete model="ir.actions.act_window" id="action_legacy_payroll_hub"/>
+
+    <record id="action_legacy_payroll_hub" model="ir.actions.server">
+        <field name="name">Payroll Hub</field>
+        <field name="model_id" ref="model_legacy_payroll_hub"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_hub()</field>
+    </record>
+</odoo>

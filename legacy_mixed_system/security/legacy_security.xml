@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_legacy_user" model="res.groups">
+        <field name="name">Legacy Mixed User</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+    <record id="group_legacy_manager" model="res.groups">
+        <field name="name">Legacy Mixed Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('group_legacy_user'))]"/>
+    </record>
+
+    <!-- Settings / admin users can manage legacy data -->
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_legacy_manager'))]"/>
+    </record>
+
+    <!-- Default admin user on fresh installs -->
+    <record id="base.user_admin" model="res.users">
+        <field name="groups_id" eval="[(4, ref('group_legacy_manager'))]"/>
+    </record>
+</odoo>

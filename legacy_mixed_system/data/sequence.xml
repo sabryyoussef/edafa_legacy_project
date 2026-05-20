@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_legacy_daywork" model="ir.sequence">
+        <field name="name">Legacy Day Work</field>
+        <field name="code">legacy.daywork</field>
+        <field name="prefix">DW</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

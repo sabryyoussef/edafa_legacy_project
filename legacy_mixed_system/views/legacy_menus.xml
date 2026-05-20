@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_legacy_root" name="Legacy Payroll" sequence="50"/>
+
+    <menuitem id="menu_legacy_hub" name="Payroll Hub" parent="menu_legacy_root" action="action_legacy_payroll_hub" sequence="5"/>
+
+    <menuitem id="menu_legacy_dayworks" name="Day Works" parent="menu_legacy_root" sequence="10"/>
+    <menuitem id="menu_legacy_daywork_records" name="Day Work Records" parent="menu_legacy_dayworks" action="action_legacy_daywork" sequence="10"/>
+    <menuitem id="menu_legacy_daywork_report" name="Day Work List Report" parent="menu_legacy_dayworks" action="action_legacy_report_daywork_wizard" sequence="20"/>
+
+    <menuitem id="menu_legacy_reports" name="Reports" parent="menu_legacy_root" sequence="15"/>
+    <menuitem id="menu_legacy_projects_analysis" name="Projects Analysis" parent="menu_legacy_reports" action="action_legacy_report_projects_wizard" sequence="10"/>
+    <menuitem id="menu_legacy_report_posted" name="Posted Reports Log" parent="menu_legacy_reports" action="action_legacy_report_posted" sequence="20"/>
+
+    <menuitem id="menu_legacy_accounts" name="Accounts" parent="menu_legacy_root" sequence="20"/>
+    <menuitem id="menu_legacy_account_periods" name="Payroll Periods" parent="menu_legacy_accounts" action="action_legacy_account_period" sequence="10"/>
+    <menuitem id="menu_legacy_account_entries" name="Account Entries" parent="menu_legacy_accounts" action="action_legacy_account_entry" sequence="20"/>
+    <menuitem id="menu_legacy_nondaywork" name="Non Day Works" parent="menu_legacy_accounts" action="action_legacy_nondaywork" sequence="30"/>
+
+    <menuitem id="menu_legacy_cards" name="Cards Reports" parent="menu_legacy_root" action="action_legacy_card_batch" sequence="25"/>
+
+    <menuitem id="menu_legacy_groups_acc" name="Groups Accounts" parent="menu_legacy_root" action="action_legacy_group_account" sequence="30"/>
+
+    <menuitem id="menu_legacy_autocheck" name="AutoCheck" parent="menu_legacy_root" sequence="35"/>
+    <menuitem id="menu_legacy_autocheck_runs" name="Runs" parent="menu_legacy_autocheck" action="action_legacy_autocheck_run" sequence="10"/>
+    <menuitem id="menu_legacy_autocheck_rules" name="Rules" parent="menu_legacy_autocheck" action="action_legacy_autocheck_rule" sequence="20"/>
+
+    <menuitem id="menu_legacy_masters" name="Master Data" parent="menu_legacy_root" sequence="40"/>
+    <menuitem id="menu_legacy_employees" name="Employees" parent="menu_legacy_masters" action="action_legacy_employee" sequence="10"/>
+    <menuitem id="menu_legacy_projects" name="Projects" parent="menu_legacy_masters" action="action_legacy_project" sequence="20"/>
+    <menuitem id="menu_legacy_work_groups" name="Work Groups" parent="menu_legacy_masters" action="action_legacy_work_group" sequence="30"/>
+</odoo>

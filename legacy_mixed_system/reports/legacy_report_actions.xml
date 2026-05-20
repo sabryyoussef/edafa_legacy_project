@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_legacy_daywork_list" model="ir.actions.report">
+        <field name="name">Day Work List</field>
+        <field name="model">legacy.daywork</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">legacy_mixed_system.report_legacy_daywork_list</field>
+        <field name="report_file">legacy_mixed_system.report_legacy_daywork_list</field>
+        <field name="print_report_name">'DayWork_%s' % (object.work_date or object.name)</field>
+        <field name="binding_model_id" ref="model_legacy_daywork"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_legacy_daywork_full" model="ir.actions.report">
+        <field name="name">Day Work Full</field>
+        <field name="model">legacy.daywork</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">legacy_mixed_system.report_legacy_daywork_full</field>
+        <field name="report_file">legacy_mixed_system.report_legacy_daywork_full</field>
+        <field name="print_report_name">'DayWorkFull_%s' % (object.work_date or object.name)</field>
+        <field name="binding_model_id" ref="model_legacy_daywork"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_legacy_projects_analysis" model="ir.actions.report">
+        <field name="name">Projects Analysis</field>
+        <field name="model">legacy.daywork.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">legacy_mixed_system.report_legacy_projects_analysis</field>
+        <field name="report_file">legacy_mixed_system.report_legacy_projects_analysis</field>
+        <field name="print_report_name">'ProjectsAnalysis'</field>
+    </record>
+    <record id="action_report_legacy_card_batch" model="ir.actions.report">
+        <field name="name">Cards Batch</field>
+        <field name="model">legacy.card.batch</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">legacy_mixed_system.report_legacy_card_batch</field>
+        <field name="report_file">legacy_mixed_system.report_legacy_card_batch</field>
+        <field name="print_report_name">'Cards_%s' % (object.name)</field>
+    </record>
+    <record id="action_report_legacy_card_employee" model="ir.actions.report">
+        <field name="name">Employee Card</field>
+        <field name="model">legacy.card.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">legacy_mixed_system.report_legacy_card_employee</field>
+        <field name="report_file">legacy_mixed_system.report_legacy_card_employee</field>
+        <field name="print_report_name">'Card_%s' % (object.employee_code)</field>
+    </record>
+</odoo>

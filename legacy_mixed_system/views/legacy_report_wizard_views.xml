@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_legacy_report_daywork_wizard_form" model="ir.ui.view">
+        <field name="name">legacy.report.daywork.wizard.form</field>
+        <field name="model">legacy.report.daywork.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Day Work List Report">
+                <group>
+                    <field name="daywork_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="action_print_report" type="object" string="Print" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_legacy_report_daywork_wizard" model="ir.actions.act_window">
+        <field name="name">Day Work List Report</field>
+        <field name="res_model">legacy.report.daywork.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_dayworks_classic" model="ir.actions.client">
+        <field name="name">Day Works Classic</field>
+        <field name="tag">legacy_mixed_classic_dayworks</field>
+    </record>
+
+    <record id="action_cards_reports_classic" model="ir.actions.client">
+        <field name="name">Cards Reports Classic</field>
+        <field name="tag">legacy_mixed_classic_cards_reports</field>
+    </record>
+
+    <record id="action_groups_accounts_classic" model="ir.actions.client">
+        <field name="name">Groups Accounts Classic</field>
+        <field name="tag">legacy_mixed_classic_groups_accounts</field>
+    </record>
+
+</odoo>

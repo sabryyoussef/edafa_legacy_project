@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Odoo
+*.pyc
+filestore/
+
+# Node / Playwright
+node_modules/
+package-lock.json
+playwright-report/
+test-results/
+.blob/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Local env (never commit secrets)
+.env
+.env.*
