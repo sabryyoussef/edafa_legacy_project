@@ -95,7 +95,7 @@
                 <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
                 <filter name="printed" string="Printed" domain="[('state', '=', 'printed')]"/>
                 <filter name="cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_month" string="Month" context="{'group_by': 'work_date:month'}"/>
                 </group>
             </search>

@@ -27,9 +27,10 @@ class LegacyAutocheckRule(models.Model):
         required=True,
     )
 
-    _sql_constraints = [
-        ("code_unique", "unique(code)", "Rule code must be unique."),
-    ]
+    _code_unique = models.Constraint(
+        "unique(code)",
+        "Rule code must be unique.",
+    )
 
 
 class LegacyAutocheckRun(models.Model):

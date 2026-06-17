@@ -15,6 +15,7 @@ class LegacyEmployee(models.Model):
     )
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ("code_unique", "unique(code)", "Employee code must be unique."),
-    ]
+    _code_unique = models.Constraint(
+        "unique(code)",
+        "Employee code must be unique.",
+    )

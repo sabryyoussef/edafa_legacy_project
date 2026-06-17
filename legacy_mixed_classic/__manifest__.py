@@ -1,8 +1,9 @@
 {
     "name": "Legacy Mixed Classic UI",
-    "version": "18.0.2.0.0",
+    "version": "19.0.1.0.0",
     "category": "Human Resources",
     "summary": "VB6-style classic OWL screens for Legacy Mixed Payroll",
+    "author": "Gulf Enterprises Company",
     "depends": ["legacy_mixed_system", "web"],
     "data": [
         "views/legacy_classic_actions.xml",

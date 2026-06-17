@@ -33,13 +33,10 @@ class LegacyDaywork(models.Model):
         copy=False,
     )
 
-    _sql_constraints = [
-        (
-            "work_date_unique",
-            "unique(work_date)",
-            "Only one day work record per date is allowed.",
-        ),
-    ]
+    _work_date_unique = models.Constraint(
+        "unique(work_date)",
+        "Only one day work record per date is allowed.",
+    )
 
     @api.depends("work_date")
     def _compute_day_name(self):

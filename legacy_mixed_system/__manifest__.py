@@ -1,6 +1,6 @@
 {
     "name": "Legacy Mixed System",
-    "version": "18.0.2.0.0",
+    "version": "19.0.1.0.0",
     "category": "Human Resources",
     "summary": "Odoo replacement for Mixed.exe (Gulf Enterprises payroll)",
     "description": """

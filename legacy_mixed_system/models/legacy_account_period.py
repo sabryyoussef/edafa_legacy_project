@@ -19,13 +19,10 @@ class LegacyAccountPeriod(models.Model):
     entry_ids = fields.One2many("legacy.account.entry", "period_id")
     entry_count = fields.Integer(compute="_compute_entry_count")
 
-    _sql_constraints = [
-        (
-            "date_range_check",
-            "CHECK(date_end >= date_start)",
-            "Period end must be on or after start.",
-        ),
-    ]
+    _date_range_check = models.Constraint(
+        "CHECK(date_end >= date_start)",
+        "Period end must be on or after start.",
+    )
 
     @api.depends("entry_ids")
     def _compute_entry_count(self):

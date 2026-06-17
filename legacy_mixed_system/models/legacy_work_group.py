@@ -13,9 +13,10 @@ class LegacyWorkGroup(models.Model):
     )
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ("code_unique", "unique(code)", "Group code must be unique."),
-    ]
+    _code_unique = models.Constraint(
+        "unique(code)",
+        "Group code must be unique.",
+    )
 
     def _is_legacy_active(self):
         self.ensure_one()

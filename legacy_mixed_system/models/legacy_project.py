@@ -16,9 +16,10 @@ class LegacyProject(models.Model):
     )
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ("code_unique", "unique(code)", "Project code must be unique."),
-    ]
+    _code_unique = models.Constraint(
+        "unique(code)",
+        "Project code must be unique.",
+    )
 
     def _is_legacy_active(self):
         self.ensure_one()
