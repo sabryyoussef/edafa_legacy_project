@@ -1,18 +1,31 @@
 # Legacy Mixed System
 
-Odoo 18 application that replaces **Mixed.exe** (Gulf Enterprises payroll). This module is the **source of truth** for data, security, PDF reports, and standard Odoo screens.
+Odoo application that replaces **Mixed.exe** (Gulf Enterprises payroll). This module is the **source of truth** for data, security, PDF reports, and standard Odoo screens.
 
-**Depends on:** `base` only  
-**Install before:** `legacy_mixed_classic` (optional classic UI)
+| Item | Value |
+|------|--------|
+| **Branch `odoo-19-legacy`** | Odoo **19.0** · version `19.0.1.0.0` |
+| **Gulf target DB** | **`trgcc`** |
+| **Depends on** | `base` only |
+| **Install before** | `legacy_mixed_classic` (optional classic UI) |
+
+Classic (VB6) screens: [legacy_mixed_classic/README.md](../legacy_mixed_classic/README.md) · live shots under [docs/screenshots/odoo/classic/](docs/screenshots/odoo/classic/).
 
 ---
 
 ## User guide
 
-### Opening the app
+### Opening the app (Gulf / Odoo 19)
 
-1. Log in to Odoo (database **edafa_legacy**, URL http://127.0.0.1:8019).
+1. Log in to Odoo on database **`trgcc`** (training host `edafa_gcc`, port `8069` / https://gpc.odoo.com.se when that DB is selected).
 2. Open the main menu **Legacy Payroll**.
+
+<details>
+<summary>Historical local Odoo 18</summary>
+
+Database **edafa_legacy**, URL http://127.0.0.1:8019 — Windows path `D:\odoo\odoo18\...` (not used for Gulf).
+
+</details>
 
 ### Menu map
 
@@ -137,16 +150,24 @@ Classic screen: [Groups Accounts Classic](../legacy_mixed_classic/README.md#grou
 
 ## Install & upgrade
 
+**Gulf Odoo 19 / `trgcc`:** see [docs/AGENT_INSTALL_ODOO19.md](../docs/AGENT_INSTALL_ODOO19.md).
+
+```bash
+sudo -u odoo python3 /usr/bin/odoo -c /etc/odoo/odoo.conf -d trgcc -i legacy_mixed_system --stop-after-init
+# upgrade:
+sudo -u odoo python3 /usr/bin/odoo -c /etc/odoo/odoo.conf -d trgcc -u legacy_mixed_system --stop-after-init
+```
+
+<details>
+<summary>Historical local Odoo 18 (Windows)</summary>
+
 ```powershell
 cd D:\odoo\odoo18
 .\.venv\Scripts\python.exe .\odoo18\odoo-bin -c .\odoo_conf\edafa_legacy.conf -d edafa_legacy -i legacy_mixed_system --stop-after-init
-```
-
-After code changes:
-
-```powershell
 .\.venv\Scripts\python.exe .\odoo18\odoo-bin -c .\odoo_conf\edafa_legacy.conf -d edafa_legacy -u legacy_mixed_system --stop-after-init
 ```
+
+</details>
 
 ---
 
@@ -161,6 +182,7 @@ Groups and access rights are in `security/legacy_security.xml` and `security/ir.
 | Document | Topic |
 |----------|--------|
 | [docs/README.md](docs/README.md) | Doc index inside this module |
+| [docs/screenshots/README.md](docs/screenshots/README.md) | UAT screenshots (incl. Classic on `trgcc`) |
 | [docs/model_mapping.md](docs/model_mapping.md) | Access → Odoo fields |
 | [docs/implementation_checklist.md](docs/implementation_checklist.md) | Phases and gaps |
 | [docs/phase_0_status_report.md](docs/phase_0_status_report.md) | Current status |
@@ -170,8 +192,13 @@ Groups and access rights are in `security/legacy_security.xml` and `security/ir.
 
 ## Tests
 
+Gulf / browser: [../tests/README.md](../tests/README.md).
+
+<details>
+<summary>Historical local Odoo 18 unit tests</summary>
+
 ```powershell
 .\.venv\Scripts\python.exe .\odoo18\odoo-bin -c .\odoo_conf\edafa_legacy.conf -d edafa_legacy --test-enable --stop-after-init -u legacy_mixed_system --test-tags=legacy_daywork
 ```
 
-Browser UAT: [../tests/README.md](../tests/README.md).
+</details>

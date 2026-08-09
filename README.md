@@ -1,15 +1,19 @@
 # Edafa Legacy Project
 
-Odoo 18 replacement for **Mixed.exe** — Gulf Enterprises payroll (Day Works, Cards, Groups Accounts, Accounts).
+Odoo replacement for **Mixed.exe** — Gulf Enterprises payroll (Day Works, Cards, Groups Accounts, Accounts).
 
-## Quick start
-
-| Step | Action |
+| Item | Value |
 |------|--------|
-| 1 | Start server: `D:\odoo\odoo18\odoo_conf\start_edafa_legacy.ps1` |
-| 2 | Open http://127.0.0.1:8019 |
-| 3 | Database: **edafa_legacy** |
-| 4 | Install modules (once): see [Install](#install) below |
+| **Current branch for Gulf** | [`odoo-19-legacy`](https://github.com/sabryyoussef/edafa_legacy_project/tree/odoo-19-legacy) |
+| **Odoo version (this branch)** | **19.0** Enterprise |
+| **Gulf target DB** | **`trgcc`** (training) on host `edafa_gcc` |
+| **Public Gulf URL** | https://gpc.odoo.com.se |
+| **`main` branch** | Still Odoo **18** local/Windows history — do **not** use for Gulf Odoo 19 |
+
+> **If you are deploying or UAT-ing for Gulf Projects Industrial, use branch `odoo-19-legacy` and database `trgcc`.**  
+> See [docs/AGENT_INSTALL_ODOO19.md](docs/AGENT_INSTALL_ODOO19.md).
+
+---
 
 ## Modules
 
@@ -28,31 +32,51 @@ Odoo 18 replacement for **Mixed.exe** — Gulf Enterprises payroll (Day Works, C
 | **IT / migration** | `migration/` scripts + validation |
 | **Developer** | Module `docs/`, [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) |
 
-## Install
+---
+
+## Gulf / Odoo 19 deployment (current)
+
+| Item | Value |
+|------|--------|
+| Host | `edafa_gcc` (`160.153.177.140`, SSH port `4422`) |
+| Repo path on server | `/opt/localaddons/edafa_legacy_project` |
+| Branch | `odoo-19-legacy` |
+| Config | `/etc/odoo/odoo.conf` |
+| HTTP | port **8069** (local) · https://gpc.odoo.com.se (public) |
+| Training DB | **`trgcc`** ← Legacy Payroll target for WP #148 |
+| Do not touch | `entgcc` |
+| Note | Public Cloudflare login may select DB **`trgulf_Mrp`** for other Gulf features; Legacy Classic UAT for this package is on **`trgcc`**. |
+
+Install / upgrade steps: [docs/AGENT_INSTALL_ODOO19.md](docs/AGENT_INSTALL_ODOO19.md).
+
+Classic UI UAT evidence (2026-08-09): [docs/WP148_CLASSIC_UAT_TRGCC.md](docs/WP148_CLASSIC_UAT_TRGCC.md).
+
+---
+
+## Historical local Odoo 18 (Windows) — retained for reference
+
+The original development used a local Windows Odoo 18 instance (`edafa_legacy` DB on port `8019`). Those commands remain useful for historical context and are **not** the Gulf production path.
+
+<details>
+<summary>Local Windows Odoo 18 quick start (historical)</summary>
+
+| Step | Action |
+|------|--------|
+| 1 | Start server: `D:\odoo\odoo18\odoo_conf\start_edafa_legacy.ps1` |
+| 2 | Open http://127.0.0.1:8019 |
+| 3 | Database: **edafa_legacy** |
 
 ```powershell
 cd D:\odoo\odoo18
 
-# Core app (required first)
 .\.venv\Scripts\python.exe .\odoo18\odoo-bin -c .\odoo_conf\edafa_legacy.conf -d edafa_legacy -i legacy_mixed_system --stop-after-init
-
-# Classic VB6 UI (optional, depends on above)
 .\.venv\Scripts\python.exe .\odoo18\odoo-bin -c .\odoo_conf\edafa_legacy.conf -d edafa_legacy -i legacy_mixed_classic --stop-after-init
-```
-
-Then **start the server** (install uses `--stop-after-init` and exits):
-
-```powershell
 .\odoo_conf\start_edafa_legacy.ps1
 ```
 
-## Upgrade after code changes
+</details>
 
-```powershell
-.\.venv\Scripts\python.exe .\odoo18\odoo-bin -c .\odoo_conf\edafa_legacy.conf -d edafa_legacy -u legacy_mixed_system,legacy_mixed_classic --stop-after-init
-```
-
-Restart Odoo after upgrading **legacy_mixed_classic** (JavaScript/CSS assets).
+---
 
 ## Project layout
 
@@ -61,20 +85,33 @@ See [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 ## Documentation
 
 - [docs/README.md](docs/README.md) — full documentation index  
-- [docs/legacy_vb6_reference/](docs/legacy_vb6_reference/) — original Mixed.exe reference  
+- [docs/AGENT_INSTALL_ODOO19.md](docs/AGENT_INSTALL_ODOO19.md) — Gulf Odoo 19 install handoff  
+- [docs/legacy_vb6_reference/](docs/legacy_vb6_reference/) — original Mixed.exe reference (kept)  
+- [docs/WP148_CLASSIC_UAT_TRGCC.md](docs/WP148_CLASSIC_UAT_TRGCC.md) — Classic UI live UAT on `trgcc`
 
 ## Tests
 
-```powershell
-# Odoo unit tests
-.\.venv\Scripts\python.exe .\odoo18\odoo-bin -c .\odoo_conf\edafa_legacy.conf -d edafa_legacy --test-enable --stop-after-init -u legacy_mixed_system,legacy_mixed_classic --test-tags=legacy_daywork,legacy_classic
+**Gulf / Odoo 19 (`trgcc`):**
 
-# Browser smoke tests (server must be running)
+```bash
+export ODOO_URL="http://127.0.0.1:8069"   # or SSH tunnel to edafa_gcc:8069
+export ODOO_DB="trgcc"
+export ODOO_USER="admin"
+export ODOO_PASSWORD="***"
+npx playwright test tests/legacy_dayworks_classic_uat.spec.ts
+```
+
+<details>
+<summary>Historical local Odoo 18 Playwright defaults</summary>
+
+```powershell
 cd projects\edafa_legacy_project
 $env:ODOO_URL="http://127.0.0.1:8019"
 $env:ODOO_DB="edafa_legacy"
 npx playwright test tests/
 ```
+
+</details>
 
 Details: [tests/README.md](tests/README.md).
 
@@ -82,4 +119,4 @@ Details: [tests/README.md](tests/README.md).
 
 Original system: **Mixed.exe** on Windows XP / Access `.mdb` (Dayworks.mdb, Accounts.mdb).  
 Discovery workspace: `c:\windows_xp` (screenshots, VB6 sources).  
-This folder is the **Odoo working copy**.
+This repository is the **Odoo working copy** (Odoo 19 on branch `odoo-19-legacy`).

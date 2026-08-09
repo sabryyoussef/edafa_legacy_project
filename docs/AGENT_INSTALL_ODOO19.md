@@ -19,11 +19,13 @@ Clone the **Odoo 19 legacy payroll modules** from GitHub and install them on the
 | **Repository** | https://github.com/sabryyoussef/edafa_legacy_project |
 | **Branch** | `odoo-19-legacy` |
 | **Branch URL** | https://github.com/sabryyoussef/edafa_legacy_project/tree/odoo-19-legacy |
-| **Commit** | `00096caf9c6fb69d63e1ca50952e95a5bd4586bd` |
+| **Commit (Odoo 19 upgrade)** | `00096caf9c6fb69d63e1ca50952e95a5bd4586bd` |
+| **Branch tip** | Follow `git log -1` on `odoo-19-legacy` (docs/UAT commits land after `00096ca`) |
 | **PR to main (optional)** | https://github.com/sabryyoussef/edafa_legacy_project/pull/new/odoo-19-legacy |
 | **README** | https://github.com/sabryyoussef/edafa_legacy_project/blob/odoo-19-legacy/README.md |
+| **Classic UAT evidence** | [WP148_CLASSIC_UAT_TRGCC.md](WP148_CLASSIC_UAT_TRGCC.md) |
 
-> **Important:** `main` is still Odoo 18. Use branch **`odoo-19-legacy`** only.
+> **Important:** `main` is still Odoo 18. Use branch **`odoo-19-legacy`** only for Gulf Odoo 19 / `trgcc`.
 
 ---
 
@@ -74,9 +76,9 @@ git fetch origin
 git checkout odoo-19-legacy
 git pull origin odoo-19-legacy
 
-# Verify commit
+# Verify branch tip
 git log -1 --oneline
-# Expected: 00096ca Upgrade legacy payroll modules to Odoo 19.
+# Must be on odoo-19-legacy (Odoo 19). Tip moves as docs/fixes are pushed.
 
 chown -R odoo:odoo /opt/localaddons/edafa_legacy_project
 ```

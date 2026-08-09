@@ -31,6 +31,8 @@ edafa_legacy_project/
 │
 └── docs/
     ├── README.md                  ← Documentation index
+    ├── AGENT_INSTALL_ODOO19.md    ← Gulf Odoo 19 install
+    ├── WP148_CLASSIC_UAT_TRGCC.md ← Classic UI live UAT
     └── legacy_vb6_reference/      ← Original Mixed.exe / VB6 reference
 ```
 
@@ -42,7 +44,17 @@ legacy_mixed_system  (install first, application=True)
 legacy_mixed_classic (depends: legacy_mixed_system, web)
 ```
 
-## Odoo connection
+## Odoo connection — Gulf (branch `odoo-19-legacy`)
+
+| Setting | Value |
+|---------|--------|
+| Odoo | **19.0** Enterprise |
+| Config | `/etc/odoo/odoo.conf` |
+| Database | **`trgcc`** |
+| URL | http://127.0.0.1:8069 (server) · https://gpc.odoo.com.se (public) |
+| Addons path includes | `/opt/localaddons/edafa_legacy_project` |
+
+## Odoo connection — historical local Windows (Odoo 18 / `main`)
 
 | Setting | Value |
 |---------|--------|
