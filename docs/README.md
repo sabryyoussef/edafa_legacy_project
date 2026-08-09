@@ -9,7 +9,9 @@ Branch `main` remains historical Odoo 18.
 |-------|------|
 | **Project overview** | [../README.md](../README.md) |
 | **Gulf Odoo 19 install handoff** | [AGENT_INSTALL_ODOO19.md](AGENT_INSTALL_ODOO19.md) |
-| **Classic UI live UAT (`trgcc`)** | [WP148_CLASSIC_UAT_TRGCC.md](WP148_CLASSIC_UAT_TRGCC.md) |
+| **Classic UI smoke UAT (`trgcc`)** | [WP148_CLASSIC_UAT_TRGCC.md](WP148_CLASSIC_UAT_TRGCC.md) |
+| **Classic UI demo-data UAT (`trgcc`)** | [WP148_CLASSIC_DEMO_UAT_TRGCC.md](WP148_CLASSIC_DEMO_UAT_TRGCC.md) |
+| **Demo registry / cleanup IDs** | [WP148_DEMO_REGISTRY_TRGCC.json](WP148_DEMO_REGISTRY_TRGCC.json) |
 | **legacy_mixed_system** (standard Odoo UI) | [../legacy_mixed_system/README.md](../legacy_mixed_system/README.md) |
 | **legacy_mixed_classic** (VB6 OWL UI) | [../legacy_mixed_classic/README.md](../legacy_mixed_classic/README.md) |
 | **Migration** | [../migration/README.md](../migration/README.md) |

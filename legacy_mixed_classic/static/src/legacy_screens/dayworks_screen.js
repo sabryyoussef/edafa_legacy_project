@@ -263,7 +263,9 @@ export class DayWorksScreen extends Component {
         }
     }
 
-    async loadRecord(method, ...args) {
+    async loadRecord(method, args = []) {
+        // NOTE: must pass a real args array. Using (...args) with loadRecord(m, [])
+        // nests to [[]] and breaks Odoo 19 call_kw arity.
         this.state.loading = true;
         this._setError("");
         try {

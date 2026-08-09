@@ -9,7 +9,7 @@ VB6-style **OWL** screens on top of `legacy_mixed_system`. Same database models 
 | **Gulf target DB** | **`trgcc`** |
 | **Does not replace** | Standard Odoo menus — both UIs coexist |
 
-Live Classic screenshots (read-only UAT on `trgcc`, 2026-08-09):
+Live Classic screenshots (read-only smoke UAT on `trgcc`, 2026-08-09):
 
 | Screen | Screenshot |
 |--------|------------|
@@ -18,7 +18,23 @@ Live Classic screenshots (read-only UAT on `trgcc`, 2026-08-09):
 | Groups Accounts Classic | [03_groups_accounts_classic.png](../legacy_mixed_system/docs/screenshots/odoo/classic/03_groups_accounts_classic.png) |
 | Apps home (Legacy Payroll visible) | [00_trgcc_home_apps.png](../legacy_mixed_system/docs/screenshots/odoo/classic/00_trgcc_home_apps.png) |
 
-Full UAT write-up: [docs/WP148_CLASSIC_UAT_TRGCC.md](../docs/WP148_CLASSIC_UAT_TRGCC.md).
+Smoke UAT: [docs/WP148_CLASSIC_UAT_TRGCC.md](../docs/WP148_CLASSIC_UAT_TRGCC.md).
+
+---
+
+## Client Demo / Proven Workflow (`trgcc`)
+
+Populated end-to-end demo using prefix **`DEMO-WP148-`** (employees, projects, day works → Cards Go All → Groups Load Lines).
+
+| Doc | Link |
+|-----|------|
+| **Demo UAT report** | [docs/WP148_CLASSIC_DEMO_UAT_TRGCC.md](../docs/WP148_CLASSIC_DEMO_UAT_TRGCC.md) |
+| **Record registry (cleanup)** | [docs/WP148_DEMO_REGISTRY_TRGCC.json](../docs/WP148_DEMO_REGISTRY_TRGCC.json) |
+| **Screenshot pack** | [docs/screenshots/odoo/classic/demo/](../legacy_mixed_system/docs/screenshots/odoo/classic/demo/) |
+
+**Story:** Ahmed Hassan works Alpha/Beta in early August; Day Works records the days; Cards totals Ahmed at **17h** for the month; Groups Accounts for Crew Alpha loads **33h** from those Day Works (Sara stays in Crew Beta).
+
+**Known fix included:** Classic F3/F5/F6 navigation on Odoo 19 (`loadRecord` args nesting) — required for Classic browse of saved records.
 
 ---
 

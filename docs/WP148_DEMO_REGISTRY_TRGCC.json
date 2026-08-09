@@ -1,0 +1,265 @@
+{
+  "db": "trgcc",
+  "prefix": "DEMO-WP148",
+  "created_at": "2026-08-09T20:52:40",
+  "employees": [
+    {
+      "id": 1,
+      "code": "DEMO-WP148-E01",
+      "name": "Ahmed Hassan"
+    },
+    {
+      "id": 2,
+      "code": "DEMO-WP148-E02",
+      "name": "Fatima Ali"
+    },
+    {
+      "id": 3,
+      "code": "DEMO-WP148-E03",
+      "name": "Omar Nasser"
+    },
+    {
+      "id": 4,
+      "code": "DEMO-WP148-E04",
+      "name": "Sara Khalid"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "code": "DEMO-WP148-P1",
+      "name": "DEMO-WP148 Project Alpha (Warehouse Fit-out)",
+      "status_code": 7
+    },
+    {
+      "id": 2,
+      "code": "DEMO-WP148-P2",
+      "name": "DEMO-WP148 Project Beta (Road Works)",
+      "status_code": 7
+    },
+    {
+      "id": 3,
+      "code": "DEMO-WP148-P3",
+      "name": "DEMO-WP148 Project Gamma (Spare)",
+      "status_code": 7
+    }
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "code": "DEMO-WP148-G1",
+      "name": "DEMO-WP148 Site Crew Alpha"
+    },
+    {
+      "id": 2,
+      "code": "DEMO-WP148-G2",
+      "name": "DEMO-WP148 Site Crew Beta"
+    }
+  ],
+  "periods": [
+    {
+      "id": 1,
+      "name": "DEMO-WP148-2026-08",
+      "date_start": "2026-08-01",
+      "date_end": "2026-08-31"
+    }
+  ],
+  "dayworks": [
+    {
+      "id": 1,
+      "name": "DW000001",
+      "work_date": "2026-08-05",
+      "state": "confirmed",
+      "line_count": 3,
+      "note": "DEMO-WP148 Demo day \u2014 site attendance 2026-08-05"
+    },
+    {
+      "id": 2,
+      "name": "DW000002",
+      "work_date": "2026-08-06",
+      "state": "confirmed",
+      "line_count": 2,
+      "note": "DEMO-WP148 Demo day \u2014 site attendance 2026-08-06"
+    }
+  ],
+  "daywork_lines": [
+    {
+      "id": 1,
+      "daywork_id": 1,
+      "work_date": "2026-08-05",
+      "employee": "DEMO-WP148-E01",
+      "group": "DEMO-WP148-G1",
+      "p1": "DEMO-WP148-P1",
+      "p1_h": 6.0,
+      "p2": "DEMO-WP148-P2",
+      "p2_h": 2.0,
+      "ot": "DEMO-WP148-P1",
+      "ot_h": 1.0,
+      "line_total_h": 9.0
+    },
+    {
+      "id": 2,
+      "daywork_id": 1,
+      "work_date": "2026-08-05",
+      "employee": "DEMO-WP148-E02",
+      "group": "DEMO-WP148-G1",
+      "p1": "DEMO-WP148-P1",
+      "p1_h": 8.0,
+      "p2": null,
+      "p2_h": 0.0,
+      "ot": null,
+      "ot_h": 0.0,
+      "line_total_h": 8.0
+    },
+    {
+      "id": 3,
+      "daywork_id": 1,
+      "work_date": "2026-08-05",
+      "employee": "DEMO-WP148-E03",
+      "group": "DEMO-WP148-G1",
+      "p1": "DEMO-WP148-P1",
+      "p1_h": 4.0,
+      "p2": "DEMO-WP148-P2",
+      "p2_h": 4.0,
+      "ot": null,
+      "ot_h": 0.0,
+      "line_total_h": 8.0
+    },
+    {
+      "id": 4,
+      "daywork_id": 2,
+      "work_date": "2026-08-06",
+      "employee": "DEMO-WP148-E01",
+      "group": "DEMO-WP148-G1",
+      "p1": "DEMO-WP148-P1",
+      "p1_h": 8.0,
+      "p2": null,
+      "p2_h": 0.0,
+      "ot": null,
+      "ot_h": 0.0,
+      "line_total_h": 8.0
+    },
+    {
+      "id": 5,
+      "daywork_id": 2,
+      "work_date": "2026-08-06",
+      "employee": "DEMO-WP148-E04",
+      "group": "DEMO-WP148-G2",
+      "p1": "DEMO-WP148-P2",
+      "p1_h": 5.0,
+      "p2": null,
+      "p2_h": 0.0,
+      "ot": "DEMO-WP148-P2",
+      "ot_h": 2.0,
+      "line_total_h": 7.0
+    }
+  ],
+  "card_batches": [
+    {
+      "id": 1,
+      "name": "CB00001",
+      "date_from": "2026-08-01",
+      "date_to": "2026-08-31",
+      "state": "generated",
+      "line_count": 4
+    }
+  ],
+  "card_lines": [
+    {
+      "id": 1,
+      "employee": "DEMO-WP148-E01",
+      "total_hours": 17.0,
+      "total_amount": 0.0
+    },
+    {
+      "id": 3,
+      "employee": "DEMO-WP148-E02",
+      "total_hours": 8.0,
+      "total_amount": 0.0
+    },
+    {
+      "id": 4,
+      "employee": "DEMO-WP148-E03",
+      "total_hours": 8.0,
+      "total_amount": 0.0
+    },
+    {
+      "id": 2,
+      "employee": "DEMO-WP148-E04",
+      "total_hours": 7.0,
+      "total_amount": 0.0
+    }
+  ],
+  "group_accounts": [
+    {
+      "id": 1,
+      "name": "GA00001",
+      "group": "DEMO-WP148-G1",
+      "period": "DEMO-WP148-2026-08",
+      "date_from": "2026-08-01",
+      "date_to": "2026-08-31",
+      "state": "draft",
+      "total_hours": 33.0,
+      "total_amount": 0.0,
+      "line_count": 4
+    }
+  ],
+  "group_account_lines": [
+    {
+      "id": 2,
+      "work_date": "2026-08-05",
+      "employee": "DEMO-WP148-E01",
+      "project": "DEMO-WP148-P1",
+      "hours": 9.0,
+      "amount": 0.0
+    },
+    {
+      "id": 3,
+      "work_date": "2026-08-05",
+      "employee": "DEMO-WP148-E02",
+      "project": "DEMO-WP148-P1",
+      "hours": 8.0,
+      "amount": 0.0
+    },
+    {
+      "id": 4,
+      "work_date": "2026-08-05",
+      "employee": "DEMO-WP148-E03",
+      "project": "DEMO-WP148-P1",
+      "hours": 8.0,
+      "amount": 0.0
+    },
+    {
+      "id": 1,
+      "work_date": "2026-08-06",
+      "employee": "DEMO-WP148-E01",
+      "project": "DEMO-WP148-P1",
+      "hours": 8.0,
+      "amount": 0.0
+    }
+  ],
+  "notes": [
+    "Groups Accounts left in draft \u2014 posting NOT executed (reversibility boundary).",
+    "Day works confirmed so Cards Go All and Groups Load Lines include them.",
+    "Card PDF print skipped in seed script; optional UI print preview in screenshots."
+  ],
+  "calculations": {
+    "ahmed_2026-08-05_hours": 9,
+    "ahmed_2026-08-06_hours": 8,
+    "ahmed_month_hours_expected": 17,
+    "fatima_hours": 8,
+    "omar_hours": 8,
+    "sara_hours": 7,
+    "group_G1_hours_expected": 33,
+    "group_G2_hours_expected": 7,
+    "ahmed_month_hours_actual_cards": 17.0,
+    "ahmed_classic_employee_month_total": 17.0,
+    "card_lines_by_employee": {
+      "DEMO-WP148-E01": 17.0,
+      "DEMO-WP148-E02": 8.0,
+      "DEMO-WP148-E03": 8.0,
+      "DEMO-WP148-E04": 7.0
+    },
+    "group_G1_hours_actual": 33.0
+  }
+}

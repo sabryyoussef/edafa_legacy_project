@@ -11,6 +11,22 @@ Live read-only captures for WP #148. See [docs/WP148_CLASSIC_UAT_TRGCC.md](../..
 | `odoo/classic/02_cards_reports_classic.png` | Cards Reports Classic | Captured |
 | `odoo/classic/03_groups_accounts_classic.png` | Groups Accounts Classic | Captured |
 
+## Classic demo pack — populated `DEMO-WP148-*` (`trgcc`)
+
+See [docs/WP148_CLASSIC_DEMO_UAT_TRGCC.md](../../../docs/WP148_CLASSIC_DEMO_UAT_TRGCC.md).
+
+| File | Content |
+|------|---------|
+| `odoo/classic/demo/00_demo_master_data.png` | DEMO employees |
+| `odoo/classic/demo/01_dayworks_demo.png` | Classic Day Works populated |
+| `odoo/classic/demo/02_dayworks_saved_proof.png` | Standard Day Work form proof |
+| `odoo/classic/demo/03_cards_demo.png` | Classic Cards |
+| `odoo/classic/demo/04_cards_result_proof.png` | Classic after Go All |
+| `odoo/classic/demo/04b_cards_standard_batch.png` | Standard Cards lines (Ahmed 17h) |
+| `odoo/classic/demo/05_groups_accounts_demo.png` | Classic Groups Accounts |
+| `odoo/classic/demo/06_groups_loaded_proof.png` | Classic loaded lines |
+| `odoo/classic/demo/06b_groups_standard_form.png` | Standard GA 33h |
+
 ## Standard Odoo UI (earlier Phase 1)
 
 | File | Content | Status |

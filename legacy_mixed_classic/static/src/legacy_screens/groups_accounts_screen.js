@@ -192,7 +192,8 @@ export class GroupsAccountsScreen extends Component {
         }
     }
 
-    async loadRecord(method, ...args) {
+    async loadRecord(method, args = []) {
+        // Pass args array directly (not ...args) to avoid nesting [[]] on Odoo 19 call_kw.
         this.state.loading = true;
         try {
             const data = await this.orm.call(MODEL, method, args);
