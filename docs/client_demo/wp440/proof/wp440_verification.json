@@ -1,0 +1,96 @@
+{
+  "wp": 440,
+  "parent_wp": 88,
+  "module": "gpc_hr_timesheet_labor_accrual",
+  "module_version": "19.0.1.0.4",
+  "commit": "61e09c8",
+  "branch": "raneem",
+  "test_db": "trgulf_wp440_admin",
+  "batch": {
+    "id": 452,
+    "name": "WP440 Test Batch",
+    "state": "posted",
+    "period_key": "2026-03-wp440e2e"
+  },
+  "journal_entry": {
+    "id": 415,
+    "name": "MISC/2026/03/0001",
+    "state": "posted",
+    "debit_total": 500.0,
+    "credit_total": 500.0,
+    "ref": "Labor accrual - WP440 E2E Account+Analytic proof (2026-03-wp440e2e)"
+  },
+  "demo_records": {
+    "project": "WP440 - Gulf Industrial Test Project",
+    "project_id": 133,
+    "employee": "ABDUL MALEK YOUNUS MIAH",
+    "employee_id": 261,
+    "timesheet_ids": [
+      4437,
+      4436
+    ],
+    "timesheet_descriptions": [
+      "WP440 Payroll Timesheet Proof",
+      "WP440 Payroll Timesheet Proof"
+    ],
+    "hours": 5.0,
+    "amount": 500.0,
+    "analytic_account_id": 264,
+    "analytic_account_name": "WP440 - Gulf Industrial Test Project",
+    "batch_name": "WP440 Test Batch",
+    "labor_accrual_line_ids": [
+      1313,
+      1314
+    ]
+  },
+  "debit_lines": [
+    {
+      "account_id": 626,
+      "account_code": "421142",
+      "account_name": "421142 تكاليف اجور مباشرة حدادة",
+      "debit": 500.0,
+      "analytic_distribution": {
+        "264": 100.0
+      }
+    }
+  ],
+  "credit_lines": [
+    {
+      "account_id": 753,
+      "account_code": "103199",
+      "account_name": "103199 Work In Progress (WIP) – Production",
+      "credit": 500.0,
+      "analytic_distribution": false
+    }
+  ],
+  "company_config": {
+    "labor_accrual_debit_account": "421142 تكاليف اجور مباشرة حدادة",
+    "labor_accrual_credit_account": "103199 Work In Progress (WIP) – Production"
+  },
+  "checks": {
+    "je_state_posted": true,
+    "move_balanced": true,
+    "debit_account_populated": true,
+    "credit_account_populated": true,
+    "debit_analytic_populated": true,
+    "analytic_264_100": true,
+    "no_debit_without_analytic": true,
+    "missing_analytic_raises_user_error": true
+  },
+  "missing_analytic_error": "Labor accrual cannot build this journal entry: no analytic account for batch line (employee=ABDUL MALEK YOUNUS MIAH, project=WP440 - Gulf Industrial Test Project, timesheet=WP440 - Gulf Industrial Test Project, source=none). Set analytic on the timesheet (account / analytic distribution) or the project’s Project Account. Refusing to post without analytic — no silent fallback.",
+  "verdict": "PASS",
+  "screenshot_files": [
+    "01_timesheet.png",
+    "02_batch_before_post.png",
+    "03_posted_je.png",
+    "04_account_proof.png",
+    "05_analytic_proof.png",
+    "06_config.png"
+  ],
+  "notes": {
+    "credit_analytic": "Credit WIP line intentionally has no analytic_distribution by design.",
+    "hours": "Two timesheet lines totaling 5.00 hours (3.00 + 2.00) and amount 500.00.",
+    "draft_batch_id": 454,
+    "posted_batch_id": 452
+  }
+}

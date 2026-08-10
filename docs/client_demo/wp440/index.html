@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gulf Industrial — Payroll / Timesheet Journal Posting Fix</title>
+  <meta name="description" content="Client UAT proof for OpenProject WP #440: labor accrual journal entries now post with Account and Analytic Account correctly populated." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="hero-kicker">Gulf Industrial · OpenProject WP #440 · Client UAT proof</p>
+      <p class="brand">Gulf Industrial</p>
+      <h1>Payroll / Timesheet Journal Posting Fix</h1>
+      <p class="hero-lead">
+        Timesheet labor accrual batches now post journal entries with the correct
+        General Ledger Account and Analytic Account — verified end to end.
+      </p>
+      <div class="flow-pill" aria-label="Verified workflow">
+        <strong>Timesheet</strong>
+        <span aria-hidden="true">→</span>
+        <strong>Labor Accrual Batch</strong>
+        <span aria-hidden="true">→</span>
+        <strong>Posted Journal Entry</strong>
+      </div>
+      <p class="hero-meta">Controlled training data · Batch #452 · JE MISC/2026/03/0001 · Result PASS</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="issue">
+      <div class="wrap">
+        <p class="section-label">Issue → Fix → Result</p>
+        <h2>What was wrong, what changed, what we proved</h2>
+        <div class="grid-3">
+          <article class="card card-issue">
+            <h3>Problem</h3>
+            <p>
+              Timesheet labor accrual posting could generate journal entries
+              <strong>without</strong> the required Analytic Account information —
+              and account/analytic gaps were hard to spot in daily review.
+            </p>
+          </article>
+          <article class="card card-cause">
+            <h3>Root cause</h3>
+            <p>
+              <code>labor.accrual.batch</code> could silently group lines under
+              <code>None</code>, and Odoo 19 <code>analytic_distribution</code>
+              was not always resolved when plan columns were empty.
+            </p>
+          </article>
+          <article class="card card-fix">
+            <h3>Fix</h3>
+            <ul class="tight">
+              <li>Resolve analytic from timesheet plans</li>
+              <li>Then <code>analytic_distribution</code></li>
+              <li>Then project analytic account</li>
+              <li>Raise <code>UserError</code> when analytic is missing</li>
+              <li>Always use configured labor accrual <code>account_id</code></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="verified">
+      <div class="wrap">
+        <p class="section-label">Verified result</p>
+        <h2>All acceptance checks passed</h2>
+        <div class="proof-grid">
+          <article class="proof"><span class="tag">PASS</span><div class="pair"><span>Account</span><b>PASS</b></div></article>
+          <article class="proof"><span class="tag">PASS</span><div class="pair"><span>Analytic Account</span><b>PASS</b></div></article>
+          <article class="proof"><span class="tag">PASS</span><div class="pair"><span>Journal Posting</span><b>PASS</b></div></article>
+          <article class="proof"><span class="tag">PASS</span><div class="pair"><span>Balance</span><b>PASS</b></div></article>
+          <article class="proof"><span class="tag">PASS</span><div class="pair"><span>Missing analytic protection</span><b>PASS</b></div></article>
+        </div>
+        <p class="lead" style="margin-top:1.5rem">
+          Debit <strong>421142</strong> with analytic <strong>264 @ 100%</strong> ·
+          Credit <strong>103199 WIP</strong> · Balance <strong>500.00 = 500.00</strong>
+        </p>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="wrap">
+        <p class="section-label">Demo story</p>
+        <h2>One clear labor accrual walkthrough</h2>
+        <div class="story-board">
+          <div class="card">
+            <h3>Test records (training DB)</h3>
+            <ul class="story-list">
+              <li><strong>Project:</strong> WP440 - Gulf Industrial Test Project</li>
+              <li><strong>Employee:</strong> ABDUL MALEK YOUNUS MIAH</li>
+              <li><strong>Timesheet:</strong> WP440 Payroll Timesheet Proof</li>
+              <li><strong>Hours:</strong> 5.00 · <strong>Amount:</strong> 500.00</li>
+              <li><strong>Analytic:</strong> account 264 @ 100%</li>
+              <li><strong>Batch:</strong> WP440 Test Batch (#452)</li>
+            </ul>
+          </div>
+          <div class="highlight-stack">
+            <div class="metric">
+              <div class="label">Journal entry</div>
+              <div class="value"><em>MISC/2026/03/0001</em></div>
+            </div>
+            <div class="metric">
+              <div class="label">Posted · balanced</div>
+              <div class="value"><em>500</em> = <em>500</em></div>
+            </div>
+            <div class="metric">
+              <div class="label">Debit analytic</div>
+              <div class="value"><em>264</em> · 100%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <p class="section-label">Screenshot gallery</p>
+        <h2>Click any image to enlarge</h2>
+        <p class="lead">Each frame proves one step of Timesheet → Batch → Posted JE (Account + Analytic).</p>
+
+        <div class="shot-grid">
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/01_timesheet.png" data-caption="01 — Test timesheet and project">
+              <img src="assets/01_timesheet.png" alt="Timesheet line WP440 Payroll Timesheet Proof on project WP440 - Gulf Industrial Test Project" loading="lazy" />
+            </button>
+            <figcaption><strong>01_timesheet.png</strong> — Test timesheet and project (5.00h total across proof lines, amount 500.00).</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/02_batch_before_post.png" data-caption="02 — Labor accrual batch ready for posting">
+              <img src="assets/02_batch_before_post.png" alt="Draft labor accrual batch WP440 Test Batch Ready to Post with amount 500.00" loading="lazy" />
+            </button>
+            <figcaption><strong>02_batch_before_post.png</strong> — Labor accrual batch ready for posting (employee, project, amount visible).</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/03_posted_je.png" data-caption="03 — Journal entry posted and balanced">
+              <img src="assets/03_posted_je.png" alt="Posted journal entry MISC/2026/03/0001 balanced at 500.00" loading="lazy" />
+            </button>
+            <figcaption><strong>03_posted_je.png</strong> — Journal entry posted and balanced (MISC/2026/03/0001).</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/04_account_proof.png" data-caption="04 — Debit and credit accounts populated">
+              <img src="assets/04_account_proof.png" alt="Journal items showing debit account 421142 and credit account 103199" loading="lazy" />
+            </button>
+            <figcaption><strong>04_account_proof.png</strong> — Debit <code>421142</code> and credit <code>103199</code> WIP accounts populated.</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/05_analytic_proof.png" data-caption="05 — Debit analytic distribution = 100%">
+              <img src="assets/05_analytic_proof.png" alt="Debit journal item with analytic distribution WP440 Gulf Industrial Test Project at 100 percent" loading="lazy" />
+            </button>
+            <figcaption>
+              <strong>05_analytic_proof.png</strong> — Debit analytic distribution = 100% (analytic 264).
+              Credit WIP line has no analytic by design.
+            </figcaption>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" data-lightbox="assets/06_config.png" data-caption="06 — Labor accrual account configuration">
+              <img src="assets/06_config.png" alt="Company Labor Accrual settings showing debit 421142 credit 103199 and Miscellaneous Operations journal" loading="lazy" />
+            </button>
+            <figcaption><strong>06_config.png</strong> — Labor accrual account configuration (debit / credit / journal).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="design-note">
+      <div class="wrap">
+        <p class="section-label">Design note</p>
+        <h2>Credit line analytic is intentional</h2>
+        <p class="lead">
+          The debit expense line carries the project analytic (<code>{"264": 100.0}</code>).
+          The credit WIP offset line is posted <strong>without</strong> analytic distribution —
+          that is expected by design for this accrual pattern, not a regression.
+        </p>
+      </div>
+    </section>
+
+    <section id="tech">
+      <div class="wrap">
+        <p class="section-label">Technical traceability</p>
+        <h2>Compact delivery record</h2>
+        <div class="tech-table" role="table" aria-label="Technical traceability">
+          <div class="tech-row" role="row"><span>WP</span><b>#440</b></div>
+          <div class="tech-row" role="row"><span>Parent WP</span><b>#88</b></div>
+          <div class="tech-row" role="row"><span>Module</span><b>gpc_hr_timesheet_labor_accrual</b></div>
+          <div class="tech-row" role="row"><span>Version</span><b>19.0.1.0.4</b></div>
+          <div class="tech-row" role="row"><span>Commit</span><b>61e09c8</b></div>
+          <div class="tech-row" role="row"><span>Branch</span><b>raneem</b></div>
+          <div class="tech-row" role="row"><span>Test DB</span><b>trgulf_wp440_admin</b></div>
+          <div class="tech-row" role="row"><span>Batch</span><b>#452 · WP440 Test Batch</b></div>
+          <div class="tech-row" role="row"><span>Journal Entry</span><b>MISC/2026/03/0001</b></div>
+          <div class="tech-row" role="row"><span>Result</span><b class="ok">PASS</b></div>
+        </div>
+        <p class="muted">
+          Machine-readable verification:
+          <a href="proof/wp440_verification.json"><code>proof/wp440_verification.json</code></a>
+        </p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="status" id="status">
+        <div class="eyebrow">Final status</div>
+        <h2>WP440 Client Proof: READY</h2>
+        <p><strong>Account · Analytic · Posting · Balance · Missing-analytic guard</strong> — all PASS</p>
+        <p>Timesheet → Labor Accrual Batch → Posted Journal Entry</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Gulf Industrial client UAT proof for WP #440 · screenshots from controlled training data · no production credentials.
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <img id="lightbox-img" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
